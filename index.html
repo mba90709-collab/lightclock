@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LightClock • Signal delay</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090e1c;color:#f5f3ee;font:17px/1.6 system-ui}
+main{max-width:740px;margin:6vh auto;padding:24px}
+small,label{color:#aac1da}
+h1{font-size:clamp(40px,8vw,72px);letter-spacing:-.06em;margin:0}
+small{letter-spacing:3px}
+select,input,button{font:inherit;padding:12px;color:inherit;background:#172339;border:1px solid #354765;border-radius:10px}
+select,button{cursor:pointer}
+button{background:#fac076;color:#25190e;font-weight:600}
+section{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+input,select{display:block;width:100%;min-width:0;margin-top:6px}
+label{min-width:0}
+strong{display:block;font-size:clamp(20px,4vw,32px);color:#fac076;overflow-wrap:anywhere}
+svg{display:block;width:100%;margin:16px 0}
+p{color:#becbdb}
+@media(max-width:500px){section{grid-template-columns:1fr}}
+</style>
+<main>
+<small>DEEP SPACE / SIGNAL TIME</small>
+<h1>LightClock</h1>
+<p>How long would you wait for a reply?</p>
+<label>Reference distance
+<select id="target">
+<option value="384400">Earth → Moon · mean</option>
+<option value="149597870.7">Sun → Earth · 1 AU</option>
+<option value="225000000">Earth → Mars · example</option>
+<option value="4.2465">Sun → Proxima Centauri · approximate</option>
+<option value="">Custom</option>
+</select></label>
+<section>
+<label>Distance<input id="distance" type="number" min="0" step="any" value="384400"></label>
+<label>Unit<select id="unit"><option value="1">Kilometres</option><option value="149597870.7">AU</option><option value="9460730472580.8">Light-years</option></select></label>
+</section>
+<svg viewBox="0 0 600 90" aria-hidden="true">
+<path d="M35 45H565" stroke="#7e96b2" stroke-dasharray="4 6"/>
+<circle cx="35" cy="45" r="25" fill="#81cfff"/><circle cx="25" cy="45" r="25" fill="#213e63"/>
+<circle cx="565" cy="45" r="16" fill="#fac076"/><circle cx="572" cy="45" r="16" fill="#784c34"/>
+<circle id="pulse" cx="65" cy="45" r="5" fill="white"/>
+</svg>
+<section aria-live="polite">
+<div>One way<strong id="one"></strong></div>
+<div>Earliest reply<strong id="two"></strong></div>
+</section>
+<button id="copy">Copy caption</button>
+<p>Assumes a fixed distance, light travelling in vacuum at 299,792.458 km/s and an instant reply. The pulse illustrates the route at a fixed playback speed.</p>
+</main>
+<script src="clock.js"></script>
+</html>
